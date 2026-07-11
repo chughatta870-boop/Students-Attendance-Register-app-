@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0f5132">
+<title>Attendance Register</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AttReg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="brand">
+      <span id="schoolNameTop">School Attendance Register</span>
+    </div>
+    <button id="hmBtn" class="icon-btn" title="Headmaster View">🛡️</button>
+  </header>
+  <div id="syncStatus" class="sync-status">🔴 Cloud Sync: Not Set Up</div>
+
+  <!-- SIDE NAV -->
+  <nav id="sideNav" class="side-nav">
+    <div class="nav-head">
+      <strong>Menu</strong>
+      <button id="closeNav" class="icon-btn">✕</button>
+    </div>
+    <button class="nav-item" data-view="setup">⚙️ School / Class Setup</button>
+    <button class="nav-item" data-view="students">🧑‍🎓 Students</button>
+    <button class="nav-item" data-view="attendance">📋 Daily Attendance</button>
+    <button class="nav-item" data-view="dailyGoshwara">📊 Daily Goshwara</button>
+    <button class="nav-item" data-view="monthlyGoshwara">📈 Monthly Goshwara</button>
+    <button class="nav-item" data-view="ftf">💰 FTF Fund (Rs. 20)</button>
+    <button class="nav-item" data-view="headmaster">🛡️ Headmaster Dashboard</button>
+    <button class="nav-item" data-view="backup">💾 Backup / Restore</button>
+  </nav>
+  <div id="navOverlay" class="nav-overlay"></div>
+
+  <main id="mainContent" class="main-content"></main>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<!-- Firebase (Cloud Sync so Headmaster can view on a separate mobile) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
